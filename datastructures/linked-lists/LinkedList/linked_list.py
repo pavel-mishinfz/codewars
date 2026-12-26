@@ -76,10 +76,10 @@ class LinkedList:
 
         self._size -= 1
 
-    def get_items(self) -> list[int]:
-        items = []
+    def get_values(self) -> list[int]:
+        values = []
         n = self.head
         while n is not None:
-            items.append(n.value)
+            values.append(n.value)
             n = n.next
-        return items
+        return values

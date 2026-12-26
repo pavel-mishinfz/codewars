@@ -69,7 +69,7 @@ class TestLinkedList(unittest.TestCase):
         for i in range(8):
             llist.append_to_tail(i)
 
-        self.assertListEqual(llist.get_items(), [0, 1, 2, 3, 4, 5, 6, 7])
+        self.assertListEqual(llist.get_values(), [0, 1, 2, 3, 4, 5, 6, 7])
 
     def test_insert(self):
         llist = LinkedList()
@@ -81,17 +81,17 @@ class TestLinkedList(unittest.TestCase):
         self.assertEqual(llist.size(), 17)
         self.assertEqual(llist.head.value, -113)
         self.assertEqual(llist.head.next.value, 0)
-        self.assertEqual(llist.get_items(), [-113, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15])
+        self.assertEqual(llist.get_values(), [-113, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15])
 
         llist.insert(llist.find(7), 1001)
         self.assertEqual(llist.size(), 18)
         self.assertEqual(llist.find(6).next.value, 1001)
-        self.assertEqual(llist.get_items(), [-113, 0, 1, 2, 3, 4, 5, 6, 1001, 7, 8, 9, 10, 11, 12, 13, 14, 15])
+        self.assertEqual(llist.get_values(), [-113, 0, 1, 2, 3, 4, 5, 6, 1001, 7, 8, 9, 10, 11, 12, 13, 14, 15])
 
         llist.insert(llist.tail, 1241)
         self.assertEqual(llist.size(), 19)
         self.assertEqual(llist.find(1241).next, llist.tail)
-        self.assertEqual(llist.get_items(), [-113, 0, 1, 2, 3, 4, 5, 6, 1001, 7, 8, 9, 10, 11, 12, 13, 14, 1241, 15])
+        self.assertEqual(llist.get_values(), [-113, 0, 1, 2, 3, 4, 5, 6, 1001, 7, 8, 9, 10, 11, 12, 13, 14, 1241, 15])
 
         self.assertRaises(ValueError, llist.insert, Node(9862), 55)
 
@@ -114,7 +114,7 @@ class TestLinkedList(unittest.TestCase):
         self.assertEqual(llist.head.value, 1)
         self.assertEqual(llist.tail.value, 14)
         self.assertEqual(llist.find(6).next, llist.find(8))
-        self.assertEqual(llist.get_items(), [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14])
+        self.assertEqual(llist.get_values(), [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14])
         self.assertIsNone(llist.find(7))
 
         self.assertRaises(ValueError, llist.delete, Node(-1313))
