@@ -37,10 +37,10 @@ class LinkedList:
             n = n.next
         return items
 
-    def insert(self, node: Node, val: int) -> None:
+    def insert(self, before_node: Node, val: int) -> None:
         prev_node = None
         curr_node = self.head
-        while curr_node is not None and curr_node is not node:
+        while curr_node is not None and curr_node is not before_node:
             prev_node = curr_node
             curr_node = curr_node.next
 
@@ -56,10 +56,10 @@ class LinkedList:
             prev_node.next = new_node
         self._size += 1
 
-    def delete(self, node: Node) -> None:
+    def delete(self, delete_node: Node) -> None:
         prev_node = None
         curr_node = self.head
-        while curr_node is not None and curr_node is not node:
+        while curr_node is not None and curr_node is not delete_node:
             prev_node = curr_node
             curr_node = curr_node.next
 
